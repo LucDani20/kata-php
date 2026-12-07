@@ -38,12 +38,12 @@ class GildedRoseTest extends TestCase
 
     public static function itemProvider(): array
     {
-        return [
+                return [
             'standard : -1 par jour' => ['foo', 10, 20, 9, 19],
-            // 'standard : -2 à la péremption' => ['foo', 0, 10, SELLIN_ATTENDU, QUALITE_ATTENDUE],
-            // 'standard : jamais négatif' => ['foo', 5, 0, SELLIN_ATTENDU, QUALITE_ATTENDUE],
-            // 'brie : +1 par jour' => ['Aged Brie', 5, 10, SELLIN_ATTENDU, QUALITE_ATTENDUE],
-            // 'brie : plafonné à 50' => ['Aged Brie', 5, 50, SELLIN_ATTENDU, QUALITE_ATTENDUE],
+            'standard : -2 à la péremption' => ['foo', 0, 10, -1, 8],
+            'standard : jamais négatif' => ['foo', 5, 0, 4, 0],
+            'brie : +1 par jour' => ['Aged Brie', 5, 10, 4, 11],
+            'brie : plafonné à 50' => ['Aged Brie', 5, 50, 4, 50],
         ];
     }
 }
