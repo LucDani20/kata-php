@@ -17,70 +17,17 @@ final class GildedRose
     public function updateQuality(): void
     {
         foreach ($this->items as $item) {
-            if ($this->isNormal($item)) {
-                (new NormalItemUpdater())->update($item);
-                continue;
-            }
-
-            if ($item->name === 'Aged Brie') {
-                (new AgedBrieUpdater())->update($item);
-                continue;
-            }
-
-            if ($item->name != 'Aged Brie' and $item->name != 'Backstage passes to a TAFKAL80ETC concert') {
-                if ($item->quality > 0) {
-                    if ($item->name != 'Sulfuras, Hand of Ragnaros') {
-                        $item->quality = $item->quality - 1;
-                    }
-                }
-            } else {
-                if ($item->quality < 50) {
-                    $item->quality = $item->quality + 1;
-                    if ($item->name == 'Backstage passes to a TAFKAL80ETC concert') {
-                        if ($item->sellIn < 11) {
-                            if ($item->quality < 50) {
-                                $item->quality = $item->quality + 1;
-                            }
-                        }
-                        if ($item->sellIn < 6) {
-                            if ($item->quality < 50) {
-                                $item->quality = $item->quality + 1;
-                            }
-                        }
-                    }
-                }
-            }
-
-            if ($item->name != 'Sulfuras, Hand of Ragnaros') {
-                $item->sellIn = $item->sellIn - 1;
-            }
-
-            if ($item->sellIn < 0) {
-                if ($item->name != 'Aged Brie') {
-                    if ($item->name != 'Backstage passes to a TAFKAL80ETC concert') {
-                        if ($item->quality > 0) {
-                            if ($item->name != 'Sulfuras, Hand of Ragnaros') {
-                                $item->quality = $item->quality - 1;
-                            }
-                        }
-                    } else {
-                        $item->quality = $item->quality - $item->quality;
-                    }
-                } else {
-                    if ($item->quality < 50) {
-                        $item->quality = $item->quality + 1;
-                    }
-                }
-            }
+            $this->updaterFor($item)->update($item);
         }
     }
 
-    private function isNormal(Item $item): bool
+    private function updaterFor(Item $item): ItemUpdater
     {
-        return !in_array($item->name, [
-            'Aged Brie',
-            'Backstage passes to a TAFKAL80ETC concert',
-            'Sulfuras, Hand of Ragnaros',
-        ], true);
+        return match ($item->name) {
+            'Aged Brie' => new AgedBrieUpdater(),
+            'Backstage passes to a TAFKAL80ETC concert' => new BackstagePassUpdater(),
+            'Sulfuras, Hand of Ragnaros' => new SulfurasUpdater(),
+            default => new NormalItemUpdater(),
+        };
     }
 }

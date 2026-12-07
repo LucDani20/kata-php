@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace GildedRose;
 
-final class NormalItemUpdater
+final class NormalItemUpdater implements ItemUpdater
 {
     public function update(Item $item): void
     {
